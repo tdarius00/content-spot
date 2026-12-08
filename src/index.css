@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 23% 97%;
+    --foreground: 225 18% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 18% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 18% 9%;
+
+    --primary: 10 100% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 225 14% 93%;
+    --secondary-foreground: 225 18% 14%;
+
+    --muted: 40 12% 93%;
+    --muted-foreground: 225 8% 40%;
+
+    --accent: 72 92% 62%;
+    --accent-foreground: 225 18% 9%;
+
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 10% 87%;
+    --input: 40 10% 84%;
+    --ring: 10 100% 58%;
+
+    --radius: 0.9rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* map */
+.leaflet-container {
+  font-family: inherit;
+  background: #e9e6df;
+  z-index: 0;
+}
+.cs-pin {
+  background: none;
+  border: none;
+}
+.cs-pin-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+.cs-pin:hover .cs-pin-dot {
+  transform: scale(1.15);
+}
+.cs-pin.is-selected .cs-pin-dot {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(255, 75, 43, 0.3), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.cs-cone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  pointer-events: none;
+}
+.cs-me {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25);
+}
+.picking .leaflet-container {
+  cursor: crosshair;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
